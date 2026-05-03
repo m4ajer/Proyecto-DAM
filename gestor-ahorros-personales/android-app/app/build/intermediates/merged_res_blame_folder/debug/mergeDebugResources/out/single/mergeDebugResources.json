@@ -1,0 +1,98 @@
+[
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/drawable_glass_card.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/drawable/glass_card.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/drawable_spinner_glass.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/drawable/spinner_glass.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/layout_activity_register.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/layout/activity_register.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/menu_menu_dashboard.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/menu/menu_dashboard.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/layout_activity_login.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/color_toggle_text_green.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/color/toggle_text_green.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/drawable_spinner_background.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/drawable/spinner_background.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/layout_activity_movement_form.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/layout/activity_movement_form.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/color_toggle_text_red.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/color/toggle_text_red.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/drawable_gradient_background.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/drawable/gradient_background.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/drawable_circle_red.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/drawable/circle_red.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/drawable_toggle_left_selector.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/drawable/toggle_left_selector.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/layout_item_movement.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/layout/item_movement.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/drawable_splash_background.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/drawable/splash_background.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/xml_backup_rules.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/drawable_ic_logo.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/drawable/ic_logo.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/drawable_circle_green.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/drawable/circle_green.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/drawable_rounded_indicator.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/drawable/rounded_indicator.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/layout_activity_dashboard.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/layout/activity_dashboard.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/drawable_toggle_right_selector.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/drawable/toggle_right_selector.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/xml_data_extraction_rules.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.gestorAhorros.app-debug-4:/mipmap-mdpi_ic_launcher.xml.flat",
+        "source": "com.gestorAhorros.app-main-6:/mipmap-mdpi/ic_launcher.xml"
+    }
+]

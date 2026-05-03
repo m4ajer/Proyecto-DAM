@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gestor de Ahorros</string>
+    <string name="email">Email</string>
+    <string name="password">Contraseña</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="registrarse">Registrarse</string>
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="editar">Editar</string>
+    <string name="nuevo_movimiento">Nuevo movimiento</string>
+    <string name="editar_movimiento">Editar movimiento</string>
+    <string name="balance">Balance</string>
+    <string name="ingresos">Ingresos</string>
+    <string name="gastos">Gastos</string>
+    <string name="error_conexion">Error de conexión. Comprueba tu red.</string>
+    <string name="sin_movimientos">No hay movimientos. Pulsa + para añadir uno.</string>
+</resources>

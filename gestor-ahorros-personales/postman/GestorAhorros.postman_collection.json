@@ -1,0 +1,361 @@
+{
+  "info": {
+    "name": "Gestor de Ahorros Personales API",
+    "_postman_id": "ga-api-v1-collection",
+    "description": "Colección de pruebas para la API REST del Gestor de Ahorros Personales.\n\n**Variables de entorno necesarias:**\n- `baseUrl`: URL base del servidor (ej: http://localhost:8080/gestor-ahorros)\n- `token`: Token Bearer (se rellena automáticamente tras login/registro)\n- `userId`: ID del usuario (se rellena automáticamente tras login/registro)\n- `movementId`: ID del movimiento para operaciones PUT/DELETE\n\n**Orden de uso sugerido:**\n1. Registro o Login → el token se guarda automáticamente\n2. Obtener categorías\n3. Crear movimiento\n4. Listar movimientos\n5. Editar movimiento\n6. Eliminar movimiento",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl",     "value": "http://localhost:8080/gestor-ahorros", "type": "string" },
+    { "key": "token",       "value": "",  "type": "string" },
+    { "key": "userId",      "value": "1", "type": "string" },
+    { "key": "movementId",  "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. Autenticación",
+      "item": [
+        {
+          "name": "POST Registro",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api","auth","register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"María\",\n  \"apellidos\": \"García López\",\n  \"email\": \"maria@ejemplo.com\",\n  \"password\": \"Password123\"\n}"
+            },
+            "description": "Registra un nuevo usuario. Devuelve token y userId que se guardan automáticamente en las variables de la colección."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const json = pm.response.json();",
+                  "    pm.collectionVariables.set('token', json.token);",
+                  "    pm.collectionVariables.set('userId', String(json.userId));",
+                  "    pm.test('Registro exitoso (201)', () => pm.response.to.have.status(201));",
+                  "    pm.test('Respuesta contiene token', () => pm.expect(json.token).to.be.a('string').and.not.empty);",
+                  "} else {",
+                  "    pm.test('Fallo al registrar: ' + pm.response.code, () => false);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api","auth","login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"maria@ejemplo.com\",\n  \"password\": \"Password123\"\n}"
+            },
+            "description": "Autentica al usuario y devuelve el token Bearer."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    pm.collectionVariables.set('token', json.token);",
+                  "    pm.collectionVariables.set('userId', String(json.userId));",
+                  "    pm.test('Login exitoso (200)', () => pm.response.to.have.status(200));",
+                  "    pm.test('Token recibido', () => pm.expect(json.token).to.not.be.empty);",
+                  "} else {",
+                  "    pm.test('Credenciales incorrectas: ' + pm.response.code, () => false);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/auth/logout", "host": ["{{baseUrl}}"], "path": ["api","auth","logout"] },
+            "description": "Cierra la sesión invalidando el token."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Logout exitoso (200)', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('token', '');"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Login - credenciales inválidas",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api","auth","login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"noexiste@ejemplo.com\",\n  \"password\": \"contraseñaErronea\"\n}"
+            },
+            "description": "Prueba de error: credenciales incorrectas → espera 401."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test('Error 401 esperado', () => pm.response.to.have.status(401));"],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Categorías",
+      "item": [
+        {
+          "name": "GET Todas las categorías",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/categories", "host": ["{{baseUrl}}"], "path": ["api","categories"] },
+            "description": "Obtiene todas las categorías (ingresos y gastos)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Respuesta es array', () => pm.expect(pm.response.json()).to.be.an('array'));",
+                  "pm.test('Al menos una categoría', () => pm.expect(pm.response.json().length).to.be.above(0));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Categorías de GASTO",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories?tipo=GASTO",
+              "host": ["{{baseUrl}}"], "path": ["api","categories"],
+              "query": [{ "key": "tipo", "value": "GASTO" }]
+            },
+            "description": "Filtra solo las categorías de tipo GASTO."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Todas son tipo GASTO', () => json.forEach(c => pm.expect(c.tipo).to.eql('GASTO')));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Categorías de INGRESO",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories?tipo=INGRESO",
+              "host": ["{{baseUrl}}"], "path": ["api","categories"],
+              "query": [{ "key": "tipo", "value": "INGRESO" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Movimientos",
+      "item": [
+        {
+          "name": "GET Listar todos los movimientos",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/movements?userId={{userId}}",
+              "host": ["{{baseUrl}}"], "path": ["api","movements"],
+              "query": [{ "key": "userId", "value": "{{userId}}" }]
+            },
+            "description": "Lista todos los movimientos del usuario autenticado."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Array de movimientos', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Movimientos con filtros",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/movements?userId={{userId}}&from=2024-01-01&to=2024-12-31&categoryId=9",
+              "host": ["{{baseUrl}}"], "path": ["api","movements"],
+              "query": [
+                { "key": "userId",     "value": "{{userId}}" },
+                { "key": "from",       "value": "2024-01-01" },
+                { "key": "to",         "value": "2024-12-31" },
+                { "key": "categoryId", "value": "9", "description": "ID de categoría Alimentación" }
+              ]
+            },
+            "description": "Lista movimientos filtrados por rango de fechas y categoría."
+          }
+        },
+        {
+          "name": "POST Crear movimiento (GASTO)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/movements", "host": ["{{baseUrl}}"], "path": ["api","movements"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": 9,\n  \"descripcion\": \"Compra semanal supermercado\",\n  \"importe\": 87.50,\n  \"tipo\": \"GASTO\",\n  \"fecha\": \"2024-05-15\",\n  \"notas\": \"Mercadona - cesta semanal\"\n}"
+            },
+            "description": "Crea un nuevo movimiento de gasto. El movementId se guarda automáticamente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Creado (201)', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "if (json.id) pm.collectionVariables.set('movementId', String(json.id));",
+                  "pm.test('Tiene ID', () => pm.expect(json.id).to.be.a('number'));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear movimiento (INGRESO)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/movements", "host": ["{{baseUrl}}"], "path": ["api","movements"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": 1,\n  \"descripcion\": \"Nómina mayo\",\n  \"importe\": 1850.00,\n  \"tipo\": \"INGRESO\",\n  \"fecha\": \"2024-05-01\",\n  \"notas\": \"Nómina mensual bruta\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Editar movimiento",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/movements/{{movementId}}",
+              "host": ["{{baseUrl}}"], "path": ["api","movements","{{movementId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": 9,\n  \"descripcion\": \"Compra semanal supermercado (actualizado)\",\n  \"importe\": 92.30,\n  \"tipo\": \"GASTO\",\n  \"fecha\": \"2024-05-15\",\n  \"notas\": \"Ticket corregido\"\n}"
+            },
+            "description": "Actualiza el movimiento con el ID en {{movementId}}."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Actualizado (200)', () => pm.response.to.have.status(200));",
+                  "pm.test('Importe actualizado', () => pm.expect(pm.response.json().importe).to.eql(92.30));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Eliminar movimiento",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/movements/{{movementId}}",
+              "host": ["{{baseUrl}}"], "path": ["api","movements","{{movementId}}"]
+            },
+            "description": "Elimina el movimiento con ID {{movementId}}."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test('Eliminado (200)', () => pm.response.to.have.status(200));"],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Movimiento inexistente (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/movements/99999",
+              "host": ["{{baseUrl}}"], "path": ["api","movements","99999"]
+            },
+            "description": "Prueba de error: intenta eliminar un ID que no existe → espera 404."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": ["pm.test('Error 404 esperado', () => pm.response.to.have.status(404));"],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

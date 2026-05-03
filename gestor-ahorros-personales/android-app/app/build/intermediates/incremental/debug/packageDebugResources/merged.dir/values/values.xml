@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#FF6F00</color>
+    <color name="background">#F2F2F7</color>
+    <color name="background_end">#D4F4F4</color>
+    <color name="background_start">#E8F4FD</color>
+    <color name="error">#FF3B30</color>
+    <color name="expense_color">#FF3B30</color>
+    <color name="glass_background">#80FFFFFF</color>
+    <color name="glass_background_dark">#B3000000</color>
+    <color name="glass_card">#99FFFFFF</color>
+    <color name="glass_card_dark">#CC1C1C1C</color>
+    <color name="ic_launcher_background">#007AFF</color>
+    <color name="income_color">#34C759</color>
+    <color name="primary">#007AFF</color>
+    <color name="primary_dark">#0056CC</color>
+    <color name="primary_light">#5AC8FA</color>
+    <color name="success">#34C759</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_primary">#000000</color>
+    <color name="text_secondary">#8E8E93</color>
+    <color name="warning">#FF9500</color>
+    <string name="app_name">Gestor de Ahorros</string>
+    <string name="balance">Balance</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="editar">Editar</string>
+    <string name="editar_movimiento">Editar movimiento</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="email">Email</string>
+    <string name="error_conexion">Error de conexión. Comprueba tu red.</string>
+    <string name="gastos">Gastos</string>
+    <string name="guardar">Guardar</string>
+    <string name="ingresos">Ingresos</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="nuevo_movimiento">Nuevo movimiento</string>
+    <string name="password">Contraseña</string>
+    <string name="registrarse">Registrarse</string>
+    <string name="sin_movimientos">No hay movimientos. Pulsa + para añadir uno.</string>
+    <style name="Theme.GestorAhorros" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Theme.GestorAhorros.Splash" parent="Theme.GestorAhorros">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">false</item>
+    </style>
+</resources>

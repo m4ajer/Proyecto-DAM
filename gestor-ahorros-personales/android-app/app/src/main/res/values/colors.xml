@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta Glassmorphism Apple -->
+    <color name="primary">#007AFF</color>
+    <color name="primary_dark">#0056CC</color>
+    <color name="primary_light">#5AC8FA</color>
+    <color name="accent">#FF6F00</color>
+
+    <!-- Fondos Glass -->
+    <color name="glass_background">#80FFFFFF</color>
+    <color name="glass_background_dark">#B3000000</color>
+    <color name="glass_card">#99FFFFFF</color>
+    <color name="glass_card_dark">#CC1C1C1C</color>
+
+    <!-- Fondo gradiente -->
+    <color name="background_start">#E8F4FD</color>
+    <color name="background_end">#D4F4F4</color>
+
+    <!-- Superficies -->
+    <color name="background">#F2F2F7</color>
+    <color name="surface">#FFFFFF</color>
+
+    <!-- Texto -->
+    <color name="text_primary">#000000</color>
+    <color name="text_secondary">#8E8E93</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Movimientos -->
+    <color name="income_color">#34C759</color>
+    <color name="expense_color">#FF3B30</color>
+
+    <!-- Estados -->
+    <color name="error">#FF3B30</color>
+    <color name="success">#34C759</color>
+    <color name="warning">#FF9500</color>
+    <color name="ic_launcher_background">#007AFF</color>
+</resources>
