@@ -4,12 +4,23 @@ import androidx.lifecycle.*
 import com.gestorAhorros.data.model.Movement
 import com.gestorAhorros.repository.CategoryRepository
 import com.gestorAhorros.repository.MovementRepository
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
-/**
- * ViewModel del dashboard principal.
- * Funciona completamente offline usando Room.
- */
+sealed class FiltroFecha {
+    object Ultimos30Dias : FiltroFecha()
+    data class FechaPersonalizada(val fecha: String) : FiltroFecha() // "yyyy-MM-dd"
+
+    fun toRango(): Pair<String, String> = when (this) {
+        is Ultimos30Dias -> LocalDate.now().minusDays(30).toString() to LocalDate.now().toString()
+        is FechaPersonalizada -> fecha to fecha
+    }
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
 class DashboardViewModel(
     private val movRepo: MovementRepository,
     private val catRepo: CategoryRepository,
@@ -22,8 +33,15 @@ class DashboardViewModel(
     private val _error = MutableLiveData<String?>()
     val error: LiveData<String?> = _error
 
-    /** Lista de movimientos observada desde Room (actualización reactiva). */
-    val movimientos: LiveData<List<Movement>> = movRepo.movimientosLocales.asLiveData()
+    private val _filtro = MutableStateFlow<FiltroFecha>(FiltroFecha.Ultimos30Dias)
+    val filtroActual: LiveData<FiltroFecha> = _filtro.asLiveData()
+
+    val movimientos: LiveData<List<Movement>> = _filtro
+        .flatMapLatest { filtro ->
+            val (from, to) = filtro.toRango()
+            movRepo.getMovimientosPorRango(from, to)
+        }
+        .asLiveData()
 
     private val _totalIngresos = MutableLiveData(0.0)
     val totalIngresos: LiveData<Double> = _totalIngresos
@@ -38,22 +56,22 @@ class DashboardViewModel(
         cargarMovimientos()
     }
 
-    /** Carga los movimientos y actualiza los totales. */
     fun cargarMovimientos() {
         _cargando.value = true
         viewModelScope.launch {
-            // Asegurar que las categorías existan
             catRepo.verificarCategorias()
-
-            // Actualizar totales desde Room
             actualizarTotales()
             _cargando.value = false
         }
     }
 
-    /** Sincronizar (mantenido por compatibilidad, ahora solo actualiza totales). */
     fun sincronizar() {
         cargarMovimientos()
+    }
+
+    fun aplicarFiltro(filtro: FiltroFecha) {
+        _filtro.value = filtro
+        viewModelScope.launch { actualizarTotales() }
     }
 
     fun eliminar(movement: Movement) {
@@ -64,8 +82,9 @@ class DashboardViewModel(
     }
 
     private suspend fun actualizarTotales() {
-        val ingresos = movRepo.getTotalIngresosEsteMes()
-        val gastos   = movRepo.getTotalGastosEsteMes()
+        val (from, to) = _filtro.value.toRango()
+        val ingresos = movRepo.getTotalIngresosPorRango(from, to)
+        val gastos   = movRepo.getTotalGastosPorRango(from, to)
         _totalIngresos.value = ingresos
         _totalGastos.value   = gastos
         _balance.value       = ingresos - gastos

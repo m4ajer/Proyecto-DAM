@@ -19,10 +19,12 @@
         <jakarta.servlet.version>6.0.0</jakarta.servlet.version>
         <gson.version>2.10.1</gson.version>
         <mysql.connector.version>8.0.33</mysql.connector.version>
+        <jersey.version>3.1.5</jersey.version>
+        <jackson.version>2.15.4</jackson.version>
     </properties>
 
     <dependencies>
-        <!-- Jakarta Servlet API (Tomcat 10+) -->
+        <!-- Jakarta Servlet API (Tomcat 10+) — necesaria para CorsFilter -->
         <dependency>
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>
@@ -30,7 +32,32 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- Gson para serialización/deserialización JSON -->
+        <!-- Jersey: implementación JAX-RS para Tomcat -->
+        <dependency>
+            <groupId>org.glassfish.jersey.containers</groupId>
+            <artifactId>jersey-container-servlet</artifactId>
+            <version>${jersey.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.inject</groupId>
+            <artifactId>jersey-hk2</artifactId>
+            <version>${jersey.version}</version>
+        </dependency>
+
+        <!-- Jackson como proveedor JSON de Jersey -->
+        <dependency>
+            <groupId>org.glassfish.jersey.media</groupId>
+            <artifactId>jersey-media-json-jackson</artifactId>
+            <version>${jersey.version}</version>
+        </dependency>
+        <!-- Soporte de LocalDate/LocalDateTime en Jackson -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+
+        <!-- Gson (mantenido para JsonUtil; ya no lo usan los recursos REST) -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>

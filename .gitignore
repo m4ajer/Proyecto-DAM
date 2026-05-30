@@ -1,0 +1,51 @@
+# ──────────────────────────────────────────
+# Android / Gradle
+# ──────────────────────────────────────────
+.gradle/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.keystore
+*.jks
+
+# ──────────────────────────────────────────
+# Build outputs
+# ──────────────────────────────────────────
+app/build/
+build/
+target/
+
+# ──────────────────────────────────────────
+# Java compiled
+# ──────────────────────────────────────────
+*.class
+*.war
+*.ear
+
+# ──────────────────────────────────────────
+# IDE
+# ──────────────────────────────────────────
+*.iml
+*.ipr
+*.iws
+out/
+**/.idea/caches/
+**/.idea/workspace.xml
+**/.idea/deploymentTargetSelector.xml
+**/.idea/navEditor.xml
+**/.idea/assetWizardSettings.xml
+**/.idea/appInsightsSettings.xml
+
+# ──────────────────────────────────────────
+# Credentials
+# ──────────────────────────────────────────
+db.properties
+
+# ──────────────────────────────────────────
+# OS
+# ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini

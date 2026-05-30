@@ -2,7 +2,7 @@
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
-    id 'com.google.devtools.ksp'  // KSP para Room
+    id 'com.google.devtools.ksp'
 }
 
 android {
@@ -11,14 +11,13 @@ android {
 
     defaultConfig {
         applicationId "com.gestorAhorros"
-        minSdk 24        // Android 7.0 Nougat
+        minSdk 24
         targetSdk 35
         versionCode 1
         versionName "1.0.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
-        // URL base del backend (se sobreescribe por flavor o BuildConfig si es necesario)
         buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8080/gestor-ahorros/\"")
     }
 
@@ -28,7 +27,6 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
-            // En debug apuntamos al emulador local (10.0.2.2 = localhost del host)
             buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8080/gestor-ahorros/\"")
         }
     }
@@ -66,24 +64,24 @@ dependencies {
     // Navegación entre Activities
     implementation 'androidx.activity:activity-ktx:1.8.2'
 
-    // Retrofit 2 + OkHttp para llamadas HTTP al backend
+    // Retrofit 2 + OkHttp
     implementation 'com.squareup.retrofit2:retrofit:2.9.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
 
-    // Gson para serialización/deserialización JSON
+    // Gson
     implementation 'com.google.code.gson:gson:2.10.1'
 
-    // Room (base de datos local SQLite)
+    // Room
     implementation 'androidx.room:room-runtime:2.6.1'
     implementation 'androidx.room:room-ktx:2.6.1'
     ksp 'androidx.room:room-compiler:2.6.1'
 
-    // Coroutines (para operaciones async en ViewModel)
+    // Coroutines
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
 
-    // SharedPreferences encriptadas para almacenar token
+    // SharedPreferences encriptadas
     implementation 'androidx.security:security-crypto:1.1.0-alpha06'
 
     // Tests

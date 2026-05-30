@@ -1,0 +1,18 @@
+# ============================================================
+# Configuración de base de datos - gestor-ahorros-personales
+# Copia este archivo como db.properties y ajusta los valores.
+# NUNCA subas db.properties al repositorio.
+# ============================================================
+
+# URL de conexión JDBC para MySQL
+db.url=jdbc:mysql://localhost:3306/gestor_ahorros?useSSL=false&serverTimezone=Europe/Madrid&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+db.username=gestor_user
+db.password=TU_CONTRASENA_AQUI
+
+# Nombre de la clase del driver JDBC
+db.driver=com.mysql.cj.jdbc.Driver
+
+# Pool de conexiones (configuración básica)
+db.pool.maxConnections=10
+db.pool.minConnections=2
+db.pool.connectionTimeout=30000

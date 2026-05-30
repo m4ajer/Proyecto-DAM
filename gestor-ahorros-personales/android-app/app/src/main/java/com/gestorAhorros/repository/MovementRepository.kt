@@ -81,4 +81,11 @@ class MovementRepository(private val movementDao: MovementDao) {
     /** Totales del mes para el resumen del dashboard. */
     suspend fun getTotalIngresosEsteMes() = movementDao.getTotalIngresosEsteMes()
     suspend fun getTotalGastosEsteMes()   = movementDao.getTotalGastosEsteMes()
+
+    /** Movimientos en un rango de fechas (yyyy-MM-dd). */
+    fun getMovimientosPorRango(from: String, to: String) = movementDao.getByDateRange(from, to)
+
+    /** Totales en un rango de fechas. */
+    suspend fun getTotalIngresosPorRango(from: String, to: String) = movementDao.getTotalIngresosPorRango(from, to)
+    suspend fun getTotalGastosPorRango(from: String, to: String)   = movementDao.getTotalGastosPorRango(from, to)
 }

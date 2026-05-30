@@ -1,9 +1,8 @@
 package com.gestorAhorros.ui.dashboard
 
+import android.app.DatePickerDialog
 import android.content.Intent
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
 import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
@@ -21,12 +20,10 @@ import com.gestorAhorros.repository.MovementRepository
 import com.gestorAhorros.ui.auth.LoginActivity
 import com.gestorAhorros.ui.movement.MovementFormActivity
 import java.text.NumberFormat
+import java.time.LocalDate
+import java.util.Calendar
 import java.util.Locale
 
-/**
- * Actividad principal (dashboard).
- * Muestra el balance del mes, ingresos, gastos y lista de movimientos recientes.
- */
 class DashboardActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityDashboardBinding
@@ -53,9 +50,8 @@ class DashboardActivity : AppCompatActivity() {
         binding = ActivityDashboardBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        setSupportActionBar(binding.toolbar)
-        supportActionBar?.title = "Hola, ${session.nombre ?: "usuario"}"
-
+        setupToolbar()
+        setupDrawer()
         configurarRecyclerView()
         configurarListeners()
         observarViewModel()
@@ -63,8 +59,50 @@ class DashboardActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Recargar datos desde Room
         viewModel.cargarMovimientos()
+    }
+
+    private fun setupToolbar() {
+        setSupportActionBar(binding.toolbar)
+        supportActionBar?.apply {
+            title = "Hola, ${session.nombre ?: "usuario"}"
+            setDisplayHomeAsUpEnabled(true)
+            setHomeAsUpIndicator(R.drawable.ic_menu)
+        }
+    }
+
+    private fun setupDrawer() {
+        binding.navigationView.setNavigationItemSelectedListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.nav_home -> {
+                    binding.drawerLayout.closeDrawers()
+                    true
+                }
+                R.id.nav_perfil -> {
+                    binding.drawerLayout.closeDrawers()
+                    Toast.makeText(this, "Perfil", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                R.id.nav_graficos -> {
+                    binding.drawerLayout.closeDrawers()
+                    Toast.makeText(this, "Graficos", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                R.id.nav_logout -> {
+                    binding.drawerLayout.closeDrawers()
+                    cerrarSesion()
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+
+    private fun cerrarSesion() {
+        session.cerrarSesion()
+        val intent = Intent(this@DashboardActivity, LoginActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
     }
 
     private fun configurarRecyclerView() {
@@ -78,6 +116,35 @@ class DashboardActivity : AppCompatActivity() {
     private fun configurarListeners() {
         binding.fabAddMovement.setOnClickListener { abrirFormulario(null) }
         binding.swipeRefresh.setOnRefreshListener { viewModel.sincronizar() }
+
+        binding.chipUltimos30.setOnClickListener {
+            viewModel.aplicarFiltro(FiltroFecha.Ultimos30Dias)
+        }
+
+        binding.chipFechaPersonalizada.setOnClickListener {
+            mostrarDatePicker()
+        }
+    }
+
+    private fun mostrarDatePicker() {
+        val hoy = LocalDate.now()
+        val picker = DatePickerDialog(
+            this,
+            { _, year, month, dayOfMonth ->
+                val fecha = LocalDate.of(year, month + 1, dayOfMonth).toString()
+                viewModel.aplicarFiltro(FiltroFecha.FechaPersonalizada(fecha))
+            },
+            hoy.year,
+            hoy.monthValue - 1,
+            hoy.dayOfMonth
+        )
+        picker.datePicker.maxDate = Calendar.getInstance().timeInMillis
+        picker.setOnCancelListener {
+            // Si cancela, vuelve a seleccionar "Últimos 30 días"
+            binding.chipUltimos30.isChecked = true
+            viewModel.aplicarFiltro(FiltroFecha.Ultimos30Dias)
+        }
+        picker.show()
     }
 
     private fun observarViewModel() {
@@ -96,6 +163,19 @@ class DashboardActivity : AppCompatActivity() {
 
         viewModel.error.observe(this) { msg ->
             if (!msg.isNullOrBlank()) Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+        }
+
+        viewModel.filtroActual.observe(this) { filtro ->
+            when (filtro) {
+                is FiltroFecha.Ultimos30Dias -> {
+                    binding.tvPeriodoBalance.text = "Últimos 30 días"
+                    binding.chipUltimos30.isChecked = true
+                }
+                is FiltroFecha.FechaPersonalizada -> {
+                    binding.tvPeriodoBalance.text = filtro.fecha
+                    binding.chipFechaPersonalizada.isChecked = true
+                }
+            }
         }
     }
 
@@ -116,28 +196,14 @@ class DashboardActivity : AppCompatActivity() {
     private fun confirmarEliminar(movement: Movement) {
         AlertDialog.Builder(this)
             .setTitle("Eliminar movimiento")
-            .setMessage("¿Seguro que quieres eliminar \"${movement.descripcion}\"?")
+            .setMessage("Seguro que quieres eliminar \"${movement.descripcion}\"?")
             .setPositiveButton("Eliminar") { _, _ -> viewModel.eliminar(movement) }
             .setNegativeButton("Cancelar", null)
             .show()
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.menu_dashboard, menu)
+    override fun onSupportNavigateUp(): Boolean {
+        binding.drawerLayout.openDrawer(binding.navigationView)
         return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            R.id.action_logout -> {
-                // Cerrar sesión local
-                session.cerrarSesion()
-                val intent = Intent(this@DashboardActivity, LoginActivity::class.java)
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                startActivity(intent)
-                true
-            }
-            else -> super.onOptionsItemSelected(item)
-        }
     }
 }

@@ -1,216 +1,267 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Fondo gradiente -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/gradient_background"/>
-
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
+    <!-- Contenido principal -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <!-- AppBar Glass -->
-        <com.google.android.material.appbar.AppBarLayout
-            android:id="@+id/appBarLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@android:color/transparent"
-            app:elevation="0dp">
-
-            <androidx.appcompat.widget.Toolbar
-                android:id="@+id/toolbar"
-                android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:background="@android:color/transparent"
-                app:titleTextColor="#1C1C1E"/>
-
-        </com.google.android.material.appbar.AppBarLayout>
-
-        <!-- Contenido -->
-        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-            android:id="@+id/swipeRefresh"
+        <!-- Fondo gradiente -->
+        <View
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            android:background="@drawable/gradient_background"/>
 
-            <LinearLayout
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- AppBar Glass -->
+            <com.google.android.material.appbar.AppBarLayout
+                android:id="@+id/appBarLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                app:elevation="0dp">
+
+                <androidx.appcompat.widget.Toolbar
+                    android:id="@+id/toolbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="?attr/actionBarSize"
+                    android:background="@android:color/transparent"
+                    app:titleTextColor="#1C1C1E"/>
+
+            </com.google.android.material.appbar.AppBarLayout>
+
+            <!-- Contenido -->
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/swipeRefresh"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:padding="16dp">
+                app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-                <!-- Tarjeta Glass Balance -->
-                <com.google.android.material.card.MaterialCardView
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:cardCornerRadius="24dp"
-                    app:cardElevation="0dp"
-                    app:cardBackgroundColor="#F2FFFFFF"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="#33000000">
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                    <LinearLayout
+                    <!-- Tarjeta Glass Balance -->
+                    <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="24dp">
+                        app:cardCornerRadius="24dp"
+                        app:cardElevation="0dp"
+                        app:cardBackgroundColor="#F2FFFFFF"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="#33000000">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Balance este mes"
-                            android:textColor="#8E8E93"
-                            android:textSize="14sp"/>
-
-                        <TextView
-                            android:id="@+id/tvBalance"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="0,00 €"
-                            android:textColor="#1C1C1E"
-                            android:textSize="36sp"
-                            android:textStyle="bold"
-                            android:layout_marginTop="4dp"/>
-
-                        <!-- Fila ingresos / gastos -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="20dp"
-                            android:orientation="horizontal">
+                            android:orientation="vertical"
+                            android:padding="24dp">
 
-                            <!-- Ingresos -->
-                            <LinearLayout
-                                android:layout_width="0dp"
+                            <TextView
+                                android:id="@+id/tvPeriodoBalance"
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="horizontal"
-                                android:gravity="center_vertical">
+                                android:text="Últimos 30 días"
+                                android:textColor="#8E8E93"
+                                android:textSize="14sp"/>
 
-                                <View
-                                    android:layout_width="12dp"
-                                    android:layout_height="12dp"
-                                    android:background="@drawable/circle_green"/>
+                            <TextView
+                                android:id="@+id/tvBalance"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0,00 EUR"
+                                android:textColor="#1C1C1E"
+                                android:textSize="36sp"
+                                android:textStyle="bold"
+                                android:layout_marginTop="4dp"/>
 
+                            <!-- Fila ingresos / gastos -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="20dp"
+                                android:orientation="horizontal">
+
+                                <!-- Ingresos -->
                                 <LinearLayout
-                                    android:layout_width="wrap_content"
+                                    android:layout_width="0dp"
                                     android:layout_height="wrap_content"
-                                    android:orientation="vertical"
-                                    android:layout_marginStart="8dp">
+                                    android:layout_weight="1"
+                                    android:orientation="horizontal"
+                                    android:gravity="center_vertical">
 
-                                    <TextView
+                                    <View
+                                        android:layout_width="12dp"
+                                        android:layout_height="12dp"
+                                        android:background="@drawable/circle_green"/>
+
+                                    <LinearLayout
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="Ingresos"
-                                        android:textColor="#8E8E93"
-                                        android:textSize="12sp"/>
+                                        android:orientation="vertical"
+                                        android:layout_marginStart="8dp">
 
-                                    <TextView
-                                        android:id="@+id/tvIngresos"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="+0,00 €"
-                                        android:textColor="#34C759"
-                                        android:textSize="16sp"
-                                        android:textStyle="bold"/>
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Ingresos"
+                                            android:textColor="#8E8E93"
+                                            android:textSize="12sp"/>
+
+                                        <TextView
+                                            android:id="@+id/tvIngresos"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="+0,00 EUR"
+                                            android:textColor="#34C759"
+                                            android:textSize="16sp"
+                                            android:textStyle="bold"/>
+                                    </LinearLayout>
                                 </LinearLayout>
-                            </LinearLayout>
 
-                            <!-- Gastos -->
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="horizontal"
-                                android:gravity="center_vertical">
-
-                                <View
-                                    android:layout_width="12dp"
-                                    android:layout_height="12dp"
-                                    android:background="@drawable/circle_red"/>
-
+                                <!-- Gastos -->
                                 <LinearLayout
-                                    android:layout_width="wrap_content"
+                                    android:layout_width="0dp"
                                     android:layout_height="wrap_content"
-                                    android:orientation="vertical"
-                                    android:layout_marginStart="8dp">
+                                    android:layout_weight="1"
+                                    android:orientation="horizontal"
+                                    android:gravity="center_vertical">
 
-                                    <TextView
+                                    <View
+                                        android:layout_width="12dp"
+                                        android:layout_height="12dp"
+                                        android:background="@drawable/circle_red"/>
+
+                                    <LinearLayout
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="Gastos"
-                                        android:textColor="#8E8E93"
-                                        android:textSize="12sp"/>
+                                        android:orientation="vertical"
+                                        android:layout_marginStart="8dp">
 
-                                    <TextView
-                                        android:id="@+id/tvGastos"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="-0,00 €"
-                                        android:textColor="#FF3B30"
-                                        android:textSize="16sp"
-                                        android:textStyle="bold"/>
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Gastos"
+                                            android:textColor="#8E8E93"
+                                            android:textSize="12sp"/>
+
+                                        <TextView
+                                            android:id="@+id/tvGastos"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="-0,00 EUR"
+                                            android:textColor="#FF3B30"
+                                            android:textSize="16sp"
+                                            android:textStyle="bold"/>
+                                    </LinearLayout>
                                 </LinearLayout>
                             </LinearLayout>
                         </LinearLayout>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
+                    </com.google.android.material.card.MaterialCardView>
 
-                <!-- Cabecera lista -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:layout_marginBottom="12dp"
-                    android:text="Movimientos"
-                    android:textStyle="bold"
-                    android:textSize="18sp"
-                    android:textColor="#1C1C1E"/>
+                    <!-- Cabecera lista -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:layout_marginBottom="12dp"
+                        android:text="Movimientos"
+                        android:textStyle="bold"
+                        android:textSize="18sp"
+                        android:textColor="#1C1C1E"/>
 
-                <!-- Mensaje sin movimientos -->
-                <TextView
-                    android:id="@+id/tvSinMovimientos"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:padding="48dp"
-                    android:text="Sin movimientos.\nPulsa + para añadir el primero."
-                    android:textColor="#8E8E93"
-                    android:textSize="15sp"
-                    android:visibility="gone"/>
+                    <!-- Filtro de fechas -->
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:scrollbars="none">
 
-                <!-- Lista de movimientos -->
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rvMovements"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:clipToPadding="false"
-                    android:paddingBottom="80dp"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+                        <com.google.android.material.chip.ChipGroup
+                            android:id="@+id/chipGroupFiltro"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:singleSelection="true"
+                            app:selectionRequired="true">
 
-            </LinearLayout>
-        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipUltimos30"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Últimos 30 días"
+                                android:checked="true"/>
 
-        <!-- FAB Glass -->
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/fabAddMovement"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom|end"
-            android:layout_margin="20dp"
-            android:contentDescription="Añadir"
-            app:srcCompat="@android:drawable/ic_input_add"
-            app:backgroundTint="#007AFF"
-            app:tint="@android:color/white"
-            app:fabSize="normal"
-            app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Full"/>
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipFechaPersonalizada"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Fecha personalizada"/>
 
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
-</FrameLayout>
+                        </com.google.android.material.chip.ChipGroup>
+                    </HorizontalScrollView>
+
+                    <!-- Mensaje sin movimientos -->
+                    <TextView
+                        android:id="@+id/tvSinMovimientos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="48dp"
+                        android:text="Sin movimientos.\nPulsa + para anadir el primero."
+                        android:textColor="#8E8E93"
+                        android:textSize="15sp"
+                        android:visibility="gone"/>
+
+                    <!-- Lista de movimientos -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvMovements"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:clipToPadding="false"
+                        android:paddingBottom="80dp"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+
+                </LinearLayout>
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+            <!-- FAB Glass -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fabAddMovement"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="20dp"
+                android:contentDescription="Anadir"
+                app:srcCompat="@android:drawable/ic_input_add"
+                app:backgroundTint="#007AFF"
+                app:tint="@android:color/white"
+                app:fabSize="normal"
+                app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Full"/>
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </FrameLayout>
+
+    <!-- Navigation Drawer con Compose -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navigationView"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        app:headerLayout="@layout/nav_header_drawer"
+        app:menu="@menu/menu_drawer"/>
+
+</androidx.drawerlayout.widget.DrawerLayout>

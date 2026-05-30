@@ -30,7 +30,6 @@ CREATE TABLE IF NOT EXISTS categories (
 -- ============================================================
 CREATE TABLE IF NOT EXISTS movements (
     id              INTEGER     NOT NULL PRIMARY KEY AUTOINCREMENT,
-    remote_id       INTEGER     DEFAULT NULL COMMENT 'ID en el servidor tras sincronización',
     user_id         INTEGER     NOT NULL DEFAULT 1,
     category_id     INTEGER     NOT NULL,
     descripcion     TEXT        NOT NULL,

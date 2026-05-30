@@ -62,4 +62,12 @@ interface MovementDao {
           AND strftime('%Y-%m', fecha) = strftime('%Y-%m', 'now')
     """)
     suspend fun getTotalGastosEsteMes(): Double
+
+    /** Suma de ingresos en un rango de fechas. */
+    @Query("SELECT COALESCE(SUM(importe), 0) FROM movements WHERE tipo = 'INGRESO' AND fecha BETWEEN :from AND :to")
+    suspend fun getTotalIngresosPorRango(from: String, to: String): Double
+
+    /** Suma de gastos en un rango de fechas. */
+    @Query("SELECT COALESCE(SUM(importe), 0) FROM movements WHERE tipo = 'GASTO' AND fecha BETWEEN :from AND :to")
+    suspend fun getTotalGastosPorRango(from: String, to: String): Double
 }
